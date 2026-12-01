@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<!-- upgraded-from-shaper: 五大联赛完美阵容新游戏/__ai_app.html -->
+<html lang="zh-CN">
+<head>
+<!-- __HOORAH_LAMPS_SDK_INJECT__ -->
+<script src="./lamps-config.js?v=20261115a"></script>
+<script src="./lamps-bridge.js?v=20261126a"></script>
+<script src="./lamps-platform.js?v=20261201a"></script>
+<script src="./lamps-bridge_todo.js?v=20261115a"></script>
+<script src="./request-bridge.js?v=20261201b"></script>
+<script src="./request-platform.js?v=20261201b"></script>
+<script src="./game-progress-bridge.js?v=20261115b"></script>
+<script src="./game-progress-platform.js?v=20261115b"></script>
+<script src="./game-leaderboard-bridge.js?v=20261115b"></script>
+<script src="./game-leaderboard-platform.js?v=20261126a"></script>
+<script src="./game-rewarded-video-bridge.js?v=20261201a"></script>
+<script src="./game-rewarded-video-platform.js?v=20261201a"></script>
+<script src="./game-status-bar-bridge.js?v=20261115b"></script>
+<script src="./game-status-bar-platform.js?v=20261115b"></script>
+<!-- __HOORAH_LAMPS_SDK_INJECT_END__ -->
+<!-- __LAMPS_SHIP_HIDE_INJECT__ -->
+<link rel="stylesheet" href="./lamps-ship-hide.css?v=20261127a" />
+<script src="./lamps-ship-hide.js?v=20261127a"></script>
+<!-- __LAMPS_SHIP_HIDE_INJECT_END__ -->
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <meta name="theme-color" content="#f4f5f7" id="themeColorMeta">
+  <title>足球完美赛季挑战</title>
+  <link rel="stylesheet" href="./css/style-01.css?v=20261127a">
+  <link rel="stylesheet" href="./css/style-theme.css?v=20261127a">
+  <link rel="stylesheet" href="./css/lamps-features.css?v=20261201a">
+</head>
+<body>
+<div id="app" class="app-shell">
+    <header class="topbar">
+      <button class="icon-button topbar-back is-hidden" id="topbarBack" type="button" aria-label="返回">
+        <span aria-hidden="true">←</span>
+      </button>
+      <div class="brand-lockup" aria-label="足球完美赛季挑战">
+        <span class="brand-copy">
+          <strong>足球完美赛季挑战</strong><small>FOOTBALL · PERFECT SEASON</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeButton" hidden type="button" aria-label="切换夜间模式" title="切换夜间模式">☾</button>
+        <button class="icon-button" id="rulesButton" type="button" aria-label="查看玩法">?</button>
+      </div>
+    </header>
+
+    <main aria-label="足球完美赛季挑战">
+      <section class="screen is-active home-screen" data-screen="home">
+ <div class="home-intro">
+  <span class="home-eyebrow">BUILD YOUR XI. MAKE HISTORY.</span>
+  <h1>足球<br><em>完美赛季<span class="title-tail">挑战</span></em></h1>
+  <p>跨越年代，组建你的11人梦之队。<br>从第一声哨响，到最后一座奖杯。</p>
+  <div class="home-stats"><div><b>11</b><span>首发席位</span></div><div><b>06</b><span>当前赛季联赛</span></div><div><b>06</b><span>冠军奖杯</span></div></div>
+ </div>
+ <section class="home-hub" aria-labelledby="competitionHeading">
+  <div class="hub-heading"><div><small>你的新赛季，从这里开始</small><h2 id="competitionHeading">选择你的赛场</h2></div><span class="mode-total">6 大赛场</span></div>
+  <div class="legend-feature" hidden aria-hidden="true">
+   <div class="legend-feature-head"><span class="legend-symbol"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10h26v17c0 11-7 16-13 16s-13-5-13-16V10Z"/><path d="M19 15H10v8c0 8 5 12 12 12m23-20h9v8c0 8-5 12-12 12M32 43v11m-11 0h22v5H21z"/><path d="m32 17 2.7 5.6 6.3.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2-4.5-4.4 6.3-.9L32 17Z"/></svg></span><div><h3>传奇联赛</h3><p>经典球队 × 巅峰球员<br>让不同时代的传奇，为同一座奖杯而战。</p></div></div>
+   <div class="legend-tags"><span>跨时代组队</span><span>五大联赛征程</span><span>欧洲冠军挑战</span></div>
+   <button class="primary-button start-button" id="startButton" data-competition-id="legend" type="button" hidden><span>进入传奇联赛</span><b aria-hidden="true">→</b></button>
+  </div>
+  <div class="entrances-heading"><span>新赛季联赛</span><small>2026/27 · 中超2026</small></div>
+  <div class="competition-entrances" id="competitionEntrances"></div>
+  <p class="hub-footnote">六个联赛使用最新赛季名单与游戏评分 current-v2。</p>
+ </section>
+ <div class="home-options">
+  <label class="blind-control"><span><strong>盲选挑战</strong><small>隐藏能力值，只凭名字与赛季做决定</small></span><input id="blindToggle" type="checkbox" checked><i aria-hidden="true"></i></label>
+  <div class="reward-task-card" id="rewardTaskCard" aria-live="polite"><div class="reward-task-copy"><span>当前赛季 · 额外重抽</span><strong id="rewardTaskTitle">正在查询可用机会</strong><small id="rewardTaskDescription">每个位置最多看3次广告，每次增加1次重抽。</small></div><div class="reward-task-balance"><span>可用次数</span><div><b id="activityChanceCount">--</b><small>次</small></div></div></div>
+  <button class="text-button" id="continueDraftButton" type="button" hidden>继续未完成的选人</button>
+  <p class="home-caption">11 人，一支球队，一个属于你的完美赛季。</p>
+ </div>
+</section>
+
+      <section class="screen league-screen" data-screen="league">
+        <div class="page-heading">
+          <span class="step-label">当前赛季 · 第一步</span>
+          <h2>选择你的<br>主战联赛</h2>
+          <p>选择本赛季主战联赛，使用最新名单组建首发，赛程与对手随联赛变化。</p>
+        </div>
+        <div class="league-grid" id="leagueList"></div>
+        <button class="secondary-button" id="honorsButton" type="button" hidden>查看我的冠军勋章墙</button>
+      </section>
+
+      <section class="screen formation-screen" data-screen="formation">
+        <div class="page-heading">
+          <span class="step-label">第二步 · 选择阵型</span>
+          <h2>选择你的<br>赛季阵型</h2>
+        </div>
+        <div class="league-context"><span>当前征战联赛</span><b id="formationLeagueName">尚未选择</b></div>
+        <div class="season-objectives" id="seasonObjectives" aria-live="polite"></div>
+        <div class="formation-tabs" id="formationTabs"></div>
+        <div class="formation-list" id="formationList"></div>
+      </section>
+
+      <section class="screen draft-screen" data-screen="draft">
+        <div class="draft-status">
+          <div>
+            <span class="step-label">第三步 · 组建首发</span>
+            <h2 id="draftHeading">搭建首发</h2>
+          </div>
+          <div class="pick-counter"><b id="pickCount">0</b><span>/11</span></div>
+        </div>
+        <div class="progress-track"><i id="draftProgress"></i></div>
+        <div class="draft-callout" id="draftCallout">
+          <b>点选空位开始抽队</b>
+          <span>每个位置有2次免费重抽；完整观看广告最多可再获得3次，单个位置最多重抽5次。</span>
+        </div>
+        <div class="pitch" id="draftPitch" aria-label="首发阵容球场"></div>
+        <div class="draft-actions">
+          <button class="secondary-button" id="quickFillButton" type="button">快速选择</button>
+        </div>
+      </section>
+
+      <section class="screen review-screen" data-screen="review">
+        <div class="page-heading compact">
+          <span class="step-label">第四步 · 确认阵容</span>
+          <h2>首发已就位</h2>
+          <p id="reviewSeasonCopy">阵容已经锁定，下一步开始联赛。</p>
+        </div>
+        <div class="review-lock">
+          <span>阵容已锁定</span>
+          <b>11人首发已锁定</b>
+          <small>本局阵容不能撤回或更换</small>
+        </div>
+        <div class="pitch review-pitch" id="reviewPitch" aria-label="确认阵容球场"></div>
+        <div class="lineup-ledger" id="lineupLedger"></div>
+        <div class="season-forecast" id="seasonForecast" aria-live="polite"></div>
+        <button class="primary-button" id="simulateButton" type="button">
+          <span id="simulateButtonLabel">模拟联赛</span>
+          <b>→</b>
+        </button>
+      </section>
+
+      <section class="screen sim-screen" data-screen="sim">
+        <div class="sim-stadium" aria-hidden="true"></div>
+        <div class="sim-header">
+          <div>
+            <span>赛季进行中</span>
+            <h2><i id="simLeagueName">国内联赛</i><br><b id="simRoundTitle">正在进行</b></h2>
+          </div>
+          <button class="sim-speed-button" id="simSpeedButton" type="button" aria-label="切换模拟速度">1×</button>
+        </div>
+        <div class="live-score">
+          <div><span>轮次</span><b id="liveRound">0</b><small id="liveRoundTotal">/38</small></div>
+          <div class="live-points"><span>积分</span><b id="livePoints">0</b><small>PTS</small></div>
+          <div class="live-rank"><span>排名</span><b id="liveRank">--</b><small>位</small></div>
+        </div>
+        <div class="live-stat-strip">
+          <div><span>战绩</span><b id="liveWdl">0-0-0</b></div>
+          <div><span>进球</span><b id="liveGoals">0:0</b></div>
+          <div><span>净胜球</span><b id="liveGoalDiff">0</b></div>
+        </div>
+        <div class="season-track"><i id="seasonProgress"></i></div>
+        <div class="current-match-card" id="currentMatch" aria-live="polite">
+          <div class="current-match-top">
+            <span id="currentMatchMeta">等待开球</span>
+            <b id="currentMatchOutcome">等待开球</b>
+          </div>
+          <div class="current-match-score">
+            <strong id="currentHomeName">我的球队</strong>
+            <b id="currentScore">—</b>
+            <strong id="currentAwayName">对手</strong>
+          </div>
+          <div class="current-match-events" id="currentMatchEvents">赛季马上开始</div>
+        </div>
+        <div class="sim-controls">
+          <button class="secondary-button" id="pauseSimulationButton" type="button">暂停播放</button>
+          <button class="secondary-button" id="skipStageButton" type="button">直达半程</button>
+          <p class="sim-finish-note" id="simFinishNote" hidden>全部轮次已经结束，可以先查看末轮和近期赛果。</p>
+          <button class="primary-button" id="viewSeasonResultButton" type="button" hidden>
+            <span>查看赛季总结</span><b>→</b>
+          </button>
+        </div>
+        <div class="live-results-head">
+          <div><span>球队近况</span><h3>最近赛果</h3></div>
+          <div class="live-results-actions">
+            <div class="form-dots" id="formDots" aria-label="最近五场状态"></div>
+            <button class="mini-button" id="allMatchesButton" type="button" disabled>查看全部</button>
+          </div>
+        </div>
+        <div class="live-results" id="liveResults"></div>
+      </section>
+
+      <section class="screen europe-screen" data-screen="europe">
+        <div class="europe-hero">
+          <span>UEFA CHAMPIONS LEAGUE</span>
+          <h2>我的欧冠征程</h2>
+          <p>从联赛阶段出发，向最终的冠军奖杯前进。</p>
+        </div>
+        <div id="europeLeaguePhasePanel">
+          <div class="section-block">
+            <div class="section-block-head">
+              <div><span>LEAGUE PHASE DRAW</span><h3>联赛阶段抽签</h3></div>
+              <b id="europeDrawStatus">尚未抽签</b>
+            </div>
+            <div class="europe-draw-grid" id="europeDrawPots">
+              <div class="europe-draw-pot"><span>8 OPPONENTS</span><strong>等待抽签</strong><small>你的欧洲对手将在这里揭晓</small></div>
+            </div>
+          </div>
+          <div class="section-block">
+            <div class="section-block-head">
+              <div><span>LEAGUE PHASE</span><h3>联赛阶段赛程</h3></div>
+              <b id="europePhaseStatus">等待抽签</b>
+            </div>
+            <div class="europe-match-list" id="europeMatches">
+              <div class="europe-match"><span>MD 01</span><strong>等待抽签</strong><b>—</b></div>
+            </div>
+            <div class="europe-table-tools">
+              <p>前8名直通十六强，9–24名进入附加赛。</p>
+              <button class="mini-button" id="europeTableButton" type="button" disabled>查看36队积分榜</button>
+            </div>
+            <div class="europe-table-wrap" id="europeTable" hidden></div>
+          </div>
+        </div>
+
+        <div class="europe-live-card" id="europeLiveCard" hidden>
+          <span id="europeLiveStage">LATEST MATCH</span>
+          <div class="europe-live-scoreline">
+            <strong id="europeLiveHome">我的球队</strong>
+            <b id="europeLiveScore">—</b>
+            <strong id="europeLiveAway">欧洲对手</strong>
+          </div>
+          <div class="europe-live-events" id="europeLiveEvents">等待比赛开始</div>
+        </div>
+
+        <div class="europe-result-block" id="europeResultBlock" hidden>
+          <div class="europe-final-banner" id="europeFinalBanner"></div>
+          <div class="section-block" id="europeRoutePanel">
+            <div class="section-block-head">
+              <div><span>ROAD TO THE FINAL</span><h3>冠军之路</h3></div>
+            </div>
+            <div class="europe-route" id="europeRoute"></div>
+          </div>
+        </div>
+        <button class="primary-button" id="runEuropeButton" type="button"><span>开始抽签</span><b>★</b></button>
+        <button class="secondary-button" id="backToResultButton" type="button" hidden>返回赛季总结</button>
+      </section>
+
+      <section class="screen result-screen" data-screen="result">
+        <div class="result-hero" id="resultHero">
+          <div class="result-tier" id="resultTier">
+            <i aria-hidden="true"></i>
+            <span id="resultTierName">青铜赛季</span>
+            <small id="resultTierCode">BRONZE</small>
+          </div>
+          <span class="result-kicker" id="resultKicker">赛季结束</span>
+          <div class="result-points"><b id="resultPoints">0</b><span>PTS</span></div>
+          <h2 id="resultTitle">赛季结果</h2>
+          <p id="resultDesc"></p>
+          <div class="result-record">
+            <div><b id="resultRank">--</b><span>联赛排名</span></div>
+            <div><b id="resultWdl">--</b><span>胜 / 平 / 负</span></div>
+          </div>
+        </div>
+
+        <div class="achievement-effect" id="achievementEffect" aria-live="polite"></div>
+
+        <div class="benchmark-card" id="benchmarkCard"></div>
+
+        <div class="season-achievements" id="seasonAchievements" aria-live="polite"></div>
+
+        <div class="qualification-card" id="qualificationCard">
+          <span>EUROPE QUALIFICATION</span>
+          <strong id="qualificationTitle">等待联赛结算</strong>
+          <small id="qualificationCopy">联赛前四可以额外开启一次欧洲征程。</small>
+          <button class="primary-button compact-button" id="startEuropeButton" type="button" hidden><span>开启欧洲征程</span><b>→</b></button>
+        </div>
+
+        <div class="section-block" id="europeResultSection" hidden>
+          <div class="section-block-head">
+            <div><span>EUROPEAN RECORD</span><h3>本季欧战成绩</h3></div>
+          </div>
+          <div class="season-story" id="europeResultSummary"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>SEASON STORY</span><h3>这一季发生了什么</h3></div>
+          </div>
+          <div class="season-story" id="seasonStory"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>SEASON RECORDS</span><h3>赛季纪录</h3></div>
+            <button class="mini-button" id="resultAllMatchesButton" type="button">全部赛果</button>
+          </div>
+          <div class="season-records" id="seasonRecords"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>CLUB AWARDS</span><h3>队内奖项</h3></div>
+          </div>
+          <div class="season-awards" id="seasonAwards"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>PLAYER DATA</span><h3>球员赛季数据</h3></div>
+            <b>G / A / CS</b>
+          </div>
+          <div class="player-stats" id="playerStats"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>LEAGUE TABLE</span><h3>最终积分榜</h3></div>
+            <button class="mini-button" id="fullTableButton" type="button">完整榜单</button>
+          </div>
+          <div class="mini-table" id="miniTable"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-head">
+            <div><span>STARTING XI</span><h3>你的赛季阵容</h3></div>
+            <b id="resultFormation">--</b>
+          </div>
+          <div class="pitch result-pitch" id="resultPitch"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-button" id="postResultButton" type="button">
+            <span>生成海报</span>
+            <b>↗</b>
+          </button>
+          <div class="button-row">
+            <button class="secondary-button" id="playAgainButton" type="button">再来一局</button>
+          </div>
+          <button class="text-button" id="resultTopicButton" type="button">查看本联赛战绩</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-layer" id="rollModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="rollModal"></div>
+    <section class="bottom-sheet roll-sheet" role="dialog" aria-modal="true" aria-labelledby="rollTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div>
+          <span id="rollSlotCode">CM</span>
+          <h3 id="rollTitle">抽取球队</h3>
+          <p id="rollSubtitle">选择该位置的球员</p>
+        </div>
+        <button class="icon-button" data-close="rollModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="roll-machine">
+        <div class="roll-machine-top"><span>本轮球队</span><b id="rerollLabel">2次重抽</b></div>
+        <strong id="rolledTeam">等待抽取</strong>
+        <small id="rolledNote">点击按钮抽取本轮球队</small>
+      </div>
+      <button class="primary-button compact-button" id="rollButton" type="button">
+        <span>开始抽取</span><b>↻</b>
+      </button>
+      <div class="roll-reward-panel" id="rollRewardPanel">
+        <div class="roll-reward-copy">
+          <span>广告重抽</span>
+          <strong>可用次数 <b id="rollActivityChanceCount">--</b></strong>
+          <small id="rollRewardHint">本位置最多使用3次广告重抽，总计最多5次。</small>
+        </div>
+        <button class="reward-video-button" id="rewardVideoButton" type="button" disabled>正在查询…</button>
+      </div>
+      <div class="candidate-summary" id="candidateSummary"></div>
+      <div class="candidate-list" id="candidateList"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer gate-layer" id="appGateModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="center-modal gate-modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+      <div class="gate-badge">App 专属体验</div>
+      <h3 id="gateTitle">在 App 内<br>完成这次挑战</h3>
+      <p id="gateMessage">已检测到站外环境。你可以先继续选择阵容，但完成后必须回到 App 才能生成正式赛果。</p>
+      <button class="primary-button" id="wakeAppButton" type="button"><span>打开 App</span><b>↗</b></button>
+      <button class="secondary-button" id="continuePreviewButton" type="button">先在浏览器试玩</button>
+      <small id="gateFootnote">现在无视提醒仍可继续选人；“开始模拟”时会再次拦截。</small>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="rulesModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="rulesModal"></div>
+    <section class="bottom-sheet rules-sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span>玩法说明</span><h3 id="rulesTitle">赛季规则</h3></div>
+        <button class="icon-button" data-close="rulesModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="rule-list">
+        <article><b>01</b><div><h4>抽取球队，组11人首发</h4><p>点击阵型空位，每轮抽到一支参赛球队，并从中选择一名可以踢这个位置的球员。</p></div></article>
+        <article><b>02</b><div><h4>主位置可以适应相邻角色</h4><p>主位置为DM、CM、AM时可以相邻客串；同侧边后卫与边翼卫、左右边锋也可互换。次要位置只按名单标注，不会继续跨位置扩展。</p></div></article>
+        <article><b>03</b><div><h4>先选联赛，再完成赛季</h4><p>英格兰、西班牙、意大利为38轮；德国、法国为34轮；中超按当前赛季赛程进行模拟。</p></div></article>
+        <article><b>04</b><div><h4>同一球员不能重复</h4><p>同一局中同一名球员只能入选一次，不能重复选择。</p></div></article>
+        <article><b>05</b><div><h4>半程会遇到真实赛季事件</h4><p>伤病、密集赛程、战术调整、青训、续约和冬窗都可能出现。不同选择会改变下半程的稳定性、攻守倾向或体能走势。</p></div></article>
+        <article><b>06</b><div><h4>完成赛季即可查看总结</h4><p>赛季结束后可以查看积分、排名、战绩和阵容表现。</p></div></article>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="tableModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="tableModal"></div>
+    <section class="bottom-sheet table-sheet" role="dialog" aria-modal="true" aria-labelledby="tableTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span>FINAL STANDINGS</span><h3 id="tableTitle">完整积分榜</h3></div>
+        <button class="icon-button" data-close="tableModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="full-table" id="fullTable"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="januaryModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="bottom-sheet january-sheet" role="dialog" aria-modal="true" aria-labelledby="januaryTitle">
+      <div class="sheet-grabber"></div>
+      <div class="january-kicker" id="januaryKicker">赛季半程</div>
+      <h3 id="januaryTitle">半程到了，做个决定</h3>
+      <p class="january-summary" id="januarySummary"></p>
+      <div class="january-scorecard" id="januaryScorecard"></div>
+      <div id="januaryDecision">
+        <div class="january-choice-copy">
+          <strong id="seasonEventTitle">赛季事件</strong>
+          <span id="seasonEventBody">赛季进行到关键阶段，更衣室需要你做出决定。</span>
+        </div>
+        <button class="primary-button" id="januarySignButton" type="button">
+          <span id="seasonEventPrimaryLabel">接受方案</span><b>→</b>
+        </button>
+        <button class="secondary-button" id="januaryStayButton" type="button">选择另一方案</button>
+      </div>
+      <div class="january-result" id="januaryResult" hidden></div>
+      <button class="primary-button" id="continueSeasonButton" type="button" hidden>
+        <span>继续下半程</span><b>→</b>
+      </button>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="allMatchesModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-all-matches></div>
+    <section class="bottom-sheet table-sheet all-matches-sheet" role="dialog" aria-modal="true" aria-labelledby="allMatchesTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span id="allMatchesProgressText">已完成 0 轮</span><h3 id="allMatchesTitle">完整赛程</h3></div>
+        <button class="icon-button" data-close-all-matches type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="all-matches-summary" id="allMatchesSummary"></div>
+      <div class="all-matches-list" id="allMatchesList"></div>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="honorsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="honorsModal"></div>
+    <section class="bottom-sheet rules-sheet" role="dialog" aria-modal="true" aria-labelledby="honorsTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span>我的冠军收藏</span><h3 id="honorsTitle">冠军勋章墙</h3></div>
+        <button class="icon-button" data-close="honorsModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="honors-summary" id="honorsSummary"></div>
+      <div class="honors-grid" id="honorsGrid"></div>
+      <details class="asset-credit">
+        <summary>赛事标识与奖杯图像来源</summary>
+        <p>赛事标识为对应赛事商标，仅用于识别。奖杯图像在页面内缩放展示，来源与授权如下：</p>
+        <div class="asset-credit-links">
+          <a href="_cdn/commons.wikimedia.org/wiki/File_Premier_League_Trophy_at_Manchester's_National_Football_Museum_(Ank_Kumar)_01.jpg" target="_blank" rel="noreferrer">英超实物照片 · Wikimedia Commons</a>
+          <a href="_cdn/commons.wikimedia.org/wiki/File_Trofeo_de_La_Liga_9900.jpg" target="_blank" rel="noreferrer">西甲实物照片 · Wikimedia Commons</a>
+          <a href="_cdn/commons.wikimedia.org/wiki/File_Coppa_Campioni_d’Italia.jpg" target="_blank" rel="noreferrer">意甲奖杯图示 · RichiWarrior05 · CC BY-SA 4.0</a>
+          <a href="_cdn/commons.wikimedia.org/wiki/File_Frankfurter_Buchmesse_2015_-_Meisterschale_(cropped).JPG" target="_blank" rel="noreferrer">德甲 · JCS · CC BY 3.0</a>
+          <a href="https://commons.wikimedia.org/wiki/File:Hexagoal.jpg" target="_blank" rel="noreferrer">法甲 · Gundan · CC BY-SA 4.0</a>
+          <a href="_cdn/commons.wikimedia.org/wiki/File_中超元年冠军奖杯奖牌.jpg" target="_blank" rel="noreferrer">中超元年冠军奖杯 · Lhzss8 · CC BY-SA 4.0</a>
+          <a data-honor-source="europe" href="_cdn/commons.wikimedia.org/wiki/File_Trofeo_UEFA_Champions_League.jpg" target="_blank" rel="noreferrer">欧冠 · David Flores · CC BY 2.0</a>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div class="modal-layer champion-celebration" id="europeChampionModal" aria-hidden="true">
+    <div class="champion-backdrop"></div>
+    <div class="champion-confetti" id="europeChampionConfetti" aria-hidden="true"></div>
+    <section class="champion-card" role="dialog" aria-modal="true" aria-labelledby="europeChampionTitle">
+      <span class="champion-kicker" id="championKicker">EUROPEAN CHAMPIONS</span>
+      <div class="champion-trophy-stage" aria-hidden="true">
+        <div class="champion-trophy-frame"><img id="europeChampionTrophy" alt=""></div>
+      </div>
+      <span class="champion-medal-chip" id="championMedalChip">★ 新勋章已解锁</span>
+      <h2 id="europeChampionTitle">欧洲冠军！</h2>
+      <p id="europeChampionCopy">你走完了从联赛阶段到决赛的完整冠军之路。</p>
+      <div class="champion-stats" aria-label="本届欧冠征程数据">
+        <div><span id="championStatLabelOne">联赛阶段</span><b id="europeChampionPhase">—</b></div>
+        <div><span id="championStatLabelTwo">淘汰赛</span><b id="europeChampionRoute">—</b></div>
+        <div><span id="championStatLabelThree">冠军收藏</span><b id="europeChampionCount">—</b></div>
+      </div>
+      <button class="champion-honors-button" id="europeChampionHonorsButton" type="button">
+        <span>查看我的冠军勋章墙</span><b>→</b>
+      </button>
+      <button class="champion-continue-button" id="europeChampionContinueButton" type="button">留在冠军之路</button>
+    </section>
+  </div>
+
+  <div class="modal-layer" id="cloudGateModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="center-modal" role="dialog" aria-modal="true" aria-labelledby="cloudGateTitle">
+      <h3 id="cloudGateTitle">云端进度</h3>
+      <p id="cloudGateCopy">读取云端进度失败</p>
+      <div class="lamps-cloud-actions">
+        <button class="primary-button" id="cloudRetryButton" type="button">重新读取</button>
+        <button class="secondary-button" id="cloudLocalButton" type="button">只用本机</button>
+      </div>
+    </section>
+  </div>
+  <div class="modal-layer" id="boardModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="boardModal"></div>
+    <section class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="boardTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span>SEASON BOARD</span><h3 id="boardTitle">本联赛战绩</h3></div>
+        <button class="icon-button" data-close="boardModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="lamps-sheet-body" id="boardSheetBody"></div>
+    </section>
+  </div>
+  <div class="modal-layer" id="posterModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="posterModal"></div>
+    <section class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-head">
+        <div><span>SEASON POSTER</span><h3 id="posterTitle">赛季海报</h3></div>
+        <button class="icon-button" data-close="posterModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="lamps-sheet-body">
+        <img class="poster-preview-image" id="posterPreviewImage" alt="赛季海报预览">
+        <p class="poster-hint">截图保存海报</p>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="posterCanvas" hidden></canvas>
+
+  <div class="modal-layer" id="upcomingLeagueModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="upcomingLeagueModal"></div>
+    <section class="center-modal upcoming-modal" role="dialog" aria-modal="true" aria-labelledby="upcomingLeagueTitle" aria-describedby="upcomingLeagueDescription">
+      <div id="upcomingLeagueIcon" class="competition-icon" aria-hidden="true"></div>
+      <span class="upcoming-kicker">COMING SOON</span>
+      <h3 id="upcomingLeagueTitle">联赛即将开放</h3>
+      <p id="upcomingLeagueDescription">专属联赛挑战正在准备中。<br>现在可以先选择新赛季联赛，开启你的完美赛季。</p>
+      <button type="button" class="primary-button" id="closeUpcomingLeague" data-close="upcomingLeagueModal">返回选择赛场</button>
+    </section>
+  </div>
+  <script src="./js/script-01.js?v=20261115a"></script>
+  <script src="./js/script-02.js?v=20261201c"></script>
+</body>
+</html>

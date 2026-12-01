@@ -1,0 +1,19 @@
+# 本地配置与认证信息
+.lamps/
+.claude/
+
+# 备份、开发文档与平台资料
+index.original.html
+五大联赛完美阵容新游戏/
+lamps-devtool.html
+lamps-vafu-ready.js
+PROJECT.md
+meta.json
+split-report.json
+游戏说明.md
+game-info.json
+
+# 未引用的第三方 SDK 副本
+_cdn/activity-static.hoopchina.com.cn/*
+!_cdn/activity-static.hoopchina.com.cn/files/
+_cdn/gosspublic.alicdn.com/

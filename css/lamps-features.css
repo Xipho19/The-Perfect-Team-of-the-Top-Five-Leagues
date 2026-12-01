@@ -1,0 +1,62 @@
+.topbar {
+  /* 12px 基础留白 + 额外 40px，避开宿主右上角悬浮返回按钮对“？”的遮挡 */
+  padding-top: calc(52px + var(--sat, 0px));
+}
+
+.lamps-sheet-body {
+  max-height: 52vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px 18px;
+}
+
+#posterModal .lamps-sheet-body {
+  max-height: 72vh;
+}
+
+.poster-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.poster-hint {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(85, 85, 112, 0.65);
+}
+
+.lamps-sheet-body p {
+  margin: 0;
+}
+
+.lamps-board {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lamps-board li {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.lamps-board li.is-me {
+  font-weight: 700;
+}
+
+.lamps-cloud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 18px;
+}

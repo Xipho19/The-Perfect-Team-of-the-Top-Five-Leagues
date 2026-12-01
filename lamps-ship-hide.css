@@ -1,0 +1,55 @@
+/* __LAMPS_SHIP_HIDE__ — 隐藏非核心入口，不删除 DOM */
+#appGate,
+#appDownloadModal,
+#hupuAppGate,
+#hupuOpenAppBtn,
+.hupu-app-gate,
+.app-gate,
+.app-gate-overlay,
+.gate-modal,
+[data-hupu-app-wake-v1],
+button[data-hupu-app-wake-v1],
+#open-hupu-app,
+#openAppBtn,
+.start-app-notice,
+#startAppNotice,
+#battleAppNotice,
+.hupu-logo,
+.hp-logo-corner,
+#hupu-logo,
+img[alt="虎扑"],
+img[alt='虎扑'] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ship-common: hide share + hupu chrome */
+.share-result-button,
+.share-mask,
+.share-sheet,
+.home-share-modal,
+.home-share-sheet,
+.home-share-card,
+.home-top-actions button[data-home-action="share"],
+button[data-home-action="share"],
+button[data-act="share"],
+[data-career-share-btn],
+button.map-share,
+.hupu-logo,
+.hupuLogo,
+.hupu-logo-image,
+.hupu-logo-btn,
+.hupu-logo-frame,
+.brand-hupu-logo,
+.gate-hupu-logo,
+.hp-logo-corner,
+.ad-hupu-mark,
+.hupu-panel-corner,
+[class="hupu-logo"],
+[aria-label="虎扑电竞"],
+.hp-brand,
+.hp-brand img,
+[aria-label="电竞"] {
+  display: none !important;
+}
